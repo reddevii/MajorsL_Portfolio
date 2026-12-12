@@ -1,0 +1,985 @@
+/* =========================================================
+   WRITING SECTION
+========================================================= */
+
+.writing-parallax-section {
+  --writing-parallax: 0px;
+
+  position: relative;
+
+  width:
+    min(
+      1500px,
+      calc(100% - 20px)
+    );
+
+  margin-inline: auto;
+
+  padding:
+    58px
+    0
+    52px;
+
+  overflow: hidden;
+
+  background-color:
+    var(--cream);
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(
+        24,
+        61,
+        43,
+        0.28
+      )
+      1.45px,
+      transparent
+      1.6px
+    );
+
+  background-size:
+    48px
+    48px;
+
+  background-position:
+    12px
+    12px;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.writing-parallax-header {
+  position: relative;
+
+  z-index: 20;
+
+  display: flex;
+
+  justify-content: center;
+
+  width: 100%;
+
+  text-align: center;
+}
+
+
+.writing-parallax-header h2 {
+  margin: 0;
+
+  color:
+    var(--orange);
+
+  font-family:
+    "Fat Chubby",
+    Arial,
+    sans-serif;
+
+  font-size:
+    clamp(
+      5rem,
+      7vw,
+      8rem
+    );
+
+  font-weight: 400;
+
+  font-style: normal;
+
+  font-synthesis: none;
+
+  line-height:
+    0.8;
+
+  letter-spacing:
+    -0.015em;
+
+  text-transform:
+    uppercase;
+}
+
+
+/* =========================================================
+   CAROUSEL
+========================================================= */
+
+.writing-connected-carousel {
+  position: relative;
+
+  z-index: 10;
+
+  width:
+    min(
+      1380px,
+      calc(100% - 30px)
+    );
+
+  margin:
+    28px
+    auto
+    0;
+
+  outline: none;
+
+  transform:
+    translateY(
+      var(
+        --writing-parallax
+      )
+    );
+}
+
+
+/* =========================================================
+   STAGE
+
+   Centered.
+   Straight.
+   No left/down drift.
+========================================================= */
+
+.writing-carousel-stage {
+  position: relative;
+
+  width: 100%;
+
+  height: 470px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: visible;
+}
+
+
+/* =========================================================
+   ALL CARDS
+========================================================= */
+
+.writing-connected-card {
+  overflow: hidden;
+
+  margin: 0;
+
+  padding: 0;
+
+  border:
+    1px solid
+    rgba(
+      24,
+      61,
+      43,
+      0.12
+    );
+
+  border-radius:
+    8px;
+
+  background:
+    var(--cream);
+
+  box-shadow:
+    0
+    12px
+    30px
+    rgba(
+      17,
+      17,
+      17,
+      0.08
+    );
+
+  transform-origin:
+    center center;
+
+  will-change:
+    transform,
+    width,
+    height;
+
+  transition:
+    box-shadow
+      180ms ease;
+}
+
+
+/* =========================================================
+   SIDE CARDS
+========================================================= */
+
+.writing-connected-card.is-side {
+  cursor: pointer;
+}
+
+
+.writing-connected-card.is-side:hover {
+  box-shadow:
+    0
+    18px
+    42px
+    rgba(
+      17,
+      17,
+      17,
+      0.16
+    );
+}
+
+
+/* =========================================================
+   SIDE CARD IMAGE
+========================================================= */
+
+.writing-side-image {
+  position: absolute;
+
+  inset: 0;
+
+  padding: 5px;
+}
+
+
+.writing-side-image img {
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius:
+    5px;
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+
+/* =========================================================
+   ACTIVE CARD
+========================================================= */
+
+.writing-connected-card.is-active {
+  cursor: default;
+
+  box-shadow:
+    0
+    24px
+    65px
+    rgba(
+      17,
+      17,
+      17,
+      0.15
+    );
+}
+
+
+.writing-active-card {
+  position: absolute;
+
+  inset: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    0.92fr
+    1.08fr;
+
+  gap:
+    22px;
+
+  padding:
+    24px;
+
+  background:
+    rgba(
+      245,
+      240,
+      231,
+      0.96
+    );
+}
+
+
+/* =========================================================
+   ACTIVE ARTICLE COPY
+========================================================= */
+
+.writing-active-copy {
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items:
+    flex-start;
+
+  padding:
+    8px
+    3px;
+}
+
+
+.writing-active-category {
+  display: block;
+
+  margin-bottom:
+    10px;
+
+  color:
+    var(--orange);
+
+  font-family:
+    "Knockout Sumo",
+    Arial,
+    sans-serif;
+
+  font-size:
+    0.85rem;
+
+  line-height: 1;
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.02em;
+}
+
+
+.writing-active-copy h3 {
+  margin:
+    0
+    0
+    14px;
+
+  color:
+    var(--green);
+
+  font-family:
+    "Moco",
+    Arial,
+    sans-serif;
+
+  font-size:
+    clamp(
+      2.2rem,
+      3vw,
+      3.6rem
+    );
+
+  font-weight:
+    400;
+
+  line-height:
+    0.9;
+}
+
+
+.writing-active-copy p {
+  max-width:
+    330px;
+
+  margin:
+    0
+    0
+    22px;
+
+  color:
+    rgba(
+      24,
+      61,
+      43,
+      0.76
+    );
+
+  font-family:
+    "Knockout Sumo",
+    Arial,
+    sans-serif;
+
+  font-size:
+    1.05rem;
+
+  line-height:
+    1.38;
+}
+
+
+/* =========================================================
+   READ ARTICLE
+========================================================= */
+
+.writing-read-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-height:
+    42px;
+
+  padding:
+    0
+    20px;
+
+  border-radius:
+    999px;
+
+  background:
+    var(--orange);
+
+  color:
+    var(--cream);
+
+  font-family:
+    "Knockout Sumo",
+    Arial,
+    sans-serif;
+
+  font-size:
+    1rem;
+
+  line-height: 1;
+
+  text-decoration:
+    none;
+
+  transition:
+    transform
+      180ms ease,
+    background
+      180ms ease;
+}
+
+
+.writing-read-button:hover {
+  background:
+    #dd452b;
+
+  transform:
+    translateY(-2px);
+}
+
+
+/* =========================================================
+   ACTIVE IMAGE
+========================================================= */
+
+.writing-active-image {
+  min-width: 0;
+
+  overflow: hidden;
+
+  border-radius:
+    6px;
+
+  background:
+    var(--cream-dark);
+}
+
+
+.writing-active-image img {
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+
+/* =========================================================
+   TABS / PROGRESS
+
+   No arrows.
+========================================================= */
+
+.writing-carousel-tabs {
+  position: relative;
+
+  z-index: 200;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap:
+    7px;
+
+  margin-top:
+    22px;
+}
+
+
+.writing-carousel-tab {
+  position: relative;
+
+  width: 9px;
+
+  height: 9px;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 0;
+
+  border-radius:
+    4px;
+
+  background:
+    rgba(
+      24,
+      61,
+      43,
+      0.24
+    );
+
+  cursor: pointer;
+
+  transition:
+    width
+      300ms
+      ease,
+    background
+      180ms
+      ease;
+}
+
+
+.writing-carousel-tab:hover {
+  background:
+    rgba(
+      24,
+      61,
+      43,
+      0.45
+    );
+}
+
+
+.writing-carousel-tab.is-active {
+  width:
+    78px;
+
+  background:
+    rgba(
+      239,
+      77,
+      46,
+      0.18
+    );
+}
+
+
+.writing-carousel-progress {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    var(--orange);
+
+  border-radius:
+    inherit;
+
+  transform-origin:
+    left center;
+}
+
+
+/* =========================================================
+   VIEW ALL
+========================================================= */
+
+.writing-parallax-footer {
+  position: relative;
+
+  z-index: 100;
+
+  width: 100%;
+
+  display: flex;
+
+  justify-content: center;
+
+  margin-top:
+    28px;
+}
+
+
+.writing-view-all {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-width:
+    155px;
+
+  min-height:
+    52px;
+
+  padding:
+    0
+    30px;
+
+  border: 0;
+
+  border-radius:
+    999px;
+
+  background:
+    var(--orange);
+
+  color:
+    var(--cream);
+
+  font-family:
+    "Knockout Sumo",
+    Arial,
+    sans-serif;
+
+  font-size:
+    clamp(
+      1.1rem,
+      1.5vw,
+      1.35rem
+    );
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  text-decoration: none;
+
+  transition:
+    transform
+      180ms ease,
+    background
+      180ms ease;
+}
+
+
+.writing-view-all:hover {
+  background:
+    #dd452b;
+
+  color:
+    var(--cream);
+
+  transform:
+    translateY(-3px);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (
+  max-width: 1050px
+) {
+
+  .writing-carousel-stage {
+    height:
+      440px;
+  }
+
+
+  .writing-active-card {
+    grid-template-columns:
+      1fr
+      1fr;
+
+    padding:
+      20px;
+
+    gap:
+      18px;
+  }
+
+
+  .writing-active-copy h3 {
+    font-size:
+      clamp(
+        2rem,
+        4vw,
+        2.8rem
+      );
+  }
+
+
+  .writing-active-copy p {
+    font-size:
+      0.95rem;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (
+  max-width: 700px
+) {
+
+  .writing-parallax-section {
+    width:
+      calc(
+        100% -
+        8px
+      );
+
+    padding:
+      44px
+      0
+      40px;
+
+    background-size:
+      34px
+      34px;
+  }
+
+
+  .writing-parallax-header h2 {
+    font-size:
+      clamp(
+        4rem,
+        18vw,
+        5.4rem
+      );
+  }
+
+
+  .writing-connected-carousel {
+    width: 100%;
+
+    margin-top:
+      22px;
+  }
+
+
+  .writing-carousel-stage {
+    height:
+      470px;
+  }
+
+
+  .writing-active-card {
+    display: flex;
+
+    flex-direction:
+      column-reverse;
+
+    padding:
+      14px;
+
+    gap:
+      14px;
+  }
+
+
+  .writing-active-image {
+    flex:
+      1;
+
+    min-height:
+      190px;
+  }
+
+
+  .writing-active-copy {
+    flex:
+      0 0 auto;
+
+    padding:
+      3px;
+  }
+
+
+  .writing-active-category {
+    margin-bottom:
+      6px;
+
+    font-size:
+      0.7rem;
+  }
+
+
+  .writing-active-copy h3 {
+    margin-bottom:
+      8px;
+
+    font-size:
+      1.75rem;
+  }
+
+
+  .writing-active-copy p {
+    margin-bottom:
+      12px;
+
+    font-size:
+      0.88rem;
+
+    line-height:
+      1.3;
+  }
+
+
+  .writing-read-button {
+    min-height:
+      36px;
+
+    padding:
+      0
+      16px;
+
+    font-size:
+      0.9rem;
+  }
+
+
+  .writing-carousel-tabs {
+    margin-top:
+      17px;
+  }
+
+
+  .writing-carousel-tab.is-active {
+    width:
+      58px;
+  }
+
+
+  .writing-view-all {
+    min-width:
+      130px;
+
+    min-height:
+      44px;
+
+    padding:
+      0
+      24px;
+
+    font-size:
+      1rem;
+  }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+
+  .writing-connected-carousel {
+    transform: none;
+  }
+
+}
+/* =========================================================
+   WRITING CAROUSEL TIMER
+========================================================= */
+
+.writing-carousel-status {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 14px;
+
+  margin-top: 22px;
+}
+
+
+.writing-carousel-status
+.writing-carousel-tabs {
+  margin-top: 0;
+}
+
+
+.writing-carousel-time {
+  min-width: 34px;
+
+  color:
+    rgba(
+      24,
+      61,
+      43,
+      0.58
+    );
+
+  font-family:
+    "Knockout Sumo",
+    Arial,
+    sans-serif;
+
+  font-size: 0.78rem;
+
+  line-height: 1;
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* active timer track */
+
+.writing-carousel-tab {
+  position: relative;
+
+  overflow: hidden;
+}
+
+
+.writing-carousel-tab.is-active {
+  width: 80px;
+}
+
+
+.writing-carousel-progress {
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: inherit;
+
+  background:
+    var(--orange);
+
+  transform-origin:
+    left center;
+
+  pointer-events: none;
+}

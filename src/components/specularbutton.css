@@ -1,0 +1,104 @@
+.specular-button {
+    position:
+        relative;
+
+    min-height:
+        48px;
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    padding:
+        0 27px;
+
+    margin:
+        0;
+
+    color:
+        var(--spec-text);
+
+    background:
+        #183d2b;
+
+    border:
+        0;
+
+    border-radius:
+        999px;
+
+    font-family:
+        inherit;
+
+    font-size:
+        .78rem;
+
+    font-weight:
+        700;
+
+    cursor:
+        pointer;
+
+    outline:
+        none;
+
+    box-shadow:
+        0 8px 22px
+        rgba(24, 61, 43, .16);
+
+    transition:
+        transform .2s ease;
+}
+
+
+.specular-button:hover {
+    transform:
+        translateY(-3px);
+}
+
+
+.specular-button:active {
+    transform:
+        scale(.98);
+}
+
+
+.specular-button-fx {
+    position:
+        absolute;
+
+    inset:
+        -20px;
+
+    z-index:
+        1;
+
+    pointer-events:
+        none;
+}
+
+
+.specular-button-fx canvas {
+    display:
+        block;
+
+    width:
+        100%;
+
+    height:
+        100%;
+}
+
+
+.specular-button-label {
+    position:
+        relative;
+
+    z-index:
+        2;
+}

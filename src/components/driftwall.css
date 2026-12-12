@@ -1,0 +1,291 @@
+.drift-wall {
+    position:
+        relative;
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    overflow:
+        hidden;
+
+    background:
+        #183d2b;
+
+    perspective:
+        var(
+            --dw-perspective,
+            1400px
+        );
+}
+
+
+.drift-wall-empty {
+    min-height:
+        520px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    padding:
+        40px;
+
+    color:
+        #f5f0e7;
+
+    text-align:
+        center;
+}
+
+
+.drift-wall-empty span {
+    color:
+        #ef4d2e;
+
+    font-size:
+        .65rem;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        .16em;
+}
+
+
+.drift-wall-empty p {
+    max-width:
+        420px;
+
+    margin:
+        12px auto 0;
+}
+
+
+.drift-wall-plane {
+    position:
+        absolute;
+
+    left:
+        50%;
+
+    top:
+        50%;
+
+    display:
+        flex;
+
+    transform-style:
+        preserve-3d;
+
+    transform-origin:
+        50% 50%;
+
+    will-change:
+        transform;
+}
+
+
+.drift-wall-column {
+    width:
+        calc(
+            var(--dw-tile-width)
+            +
+            var(--dw-gap)
+        );
+}
+
+
+.drift-wall-track {
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    will-change:
+        transform;
+}
+
+
+.drift-wall-tile {
+    position:
+        relative;
+
+    display:
+        block;
+
+    width:
+        100%;
+
+    height:
+        calc(
+            var(--dw-tile-height)
+            +
+            var(--dw-gap)
+        );
+
+    flex:
+        0 0 auto;
+
+    color:
+        inherit;
+
+    text-decoration:
+        none;
+}
+
+
+.drift-wall-inner {
+    position:
+        absolute;
+
+    inset:
+        calc(
+            var(--dw-gap)
+            /
+            2
+        );
+
+    display:
+        block;
+
+    overflow:
+        hidden;
+
+    border-radius:
+        var(--dw-radius);
+
+    opacity:
+        var(--dw-dim);
+
+    transform:
+        translateZ(0);
+
+    transition:
+        transform .42s
+        cubic-bezier(.22, 1, .36, 1),
+
+        opacity .42s
+        cubic-bezier(.22, 1, .36, 1),
+
+        box-shadow .42s
+        cubic-bezier(.22, 1, .36, 1);
+}
+
+
+.drift-wall-inner img {
+    width:
+        100%;
+
+    height:
+        100%;
+
+    display:
+        block;
+
+    object-fit:
+        cover;
+
+    transition:
+        transform .45s ease;
+}
+
+
+.drift-wall-overlay {
+    position:
+        absolute;
+
+    inset:
+        0;
+
+    background:
+        var(--dw-overlay);
+
+    opacity:
+        .42;
+
+    transition:
+        opacity .3s ease;
+}
+
+
+.drift-wall-title {
+    position:
+        absolute;
+
+    z-index:
+        3;
+
+    left:
+        12px;
+
+    right:
+        12px;
+
+    bottom:
+        10px;
+
+    color:
+        #f5f0e7;
+
+    font-size:
+        .63rem;
+
+    font-weight:
+        700;
+
+    opacity:
+        0;
+
+    transform:
+        translateY(8px);
+
+    transition:
+        .3s ease;
+}
+
+
+.drift-wall-tile.is-active
+.drift-wall-inner {
+    opacity:
+        1;
+
+    transform:
+        translateZ(
+            var(--dw-lift)
+        );
+
+    box-shadow:
+        0 28px 65px
+        rgba(0, 0, 0, .32);
+}
+
+
+.drift-wall-tile.is-active
+.drift-wall-inner img {
+    transform:
+        scale(1.035);
+}
+
+
+.drift-wall-tile.is-active
+.drift-wall-overlay {
+    opacity:
+        .04;
+}
+
+
+.drift-wall-tile.is-active
+.drift-wall-title {
+    opacity:
+        1;
+
+    transform:
+        translateY(0);
+}

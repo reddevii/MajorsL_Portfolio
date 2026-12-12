@@ -1,0 +1,3645 @@
+/* =========================================================
+   FONTS
+========================================================= */
+
+@font-face {
+  font-family: "Fat Chubby";
+  src: url("/public/fonts/Fat\ Chubby\ Sans\ DEMO\ copy.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Moco";
+  src:
+    url("/public/fonts/Moco copy.ttf") format("truetype"),
+    url("/public/fonts/moco copy.ttf") format("truetype"),
+    url("/public/fonts/moco copy 2.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Knockout Sumo";
+  src: url("/public/fonts/Knockout HTF54-Sumo Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+  --cream: #f5f0e7;
+  --cream-dark: #e6ddd0;
+
+  --green: #183d2b;
+
+  --orange: #ef4d2e;
+
+  --black: #111111;
+
+  --line: rgba(24, 61, 43, 0.16);
+  --dot: rgba(24, 61, 43, 0.22);
+
+  --page-width: 1320px;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+
+  margin: 0;
+}
+
+body {
+  margin: 0;
+
+  overflow-x: hidden;
+
+  background: var(--cream);
+  color: var(--green);
+
+  font-family:
+    "Knockout Sumo",
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-weight: 400;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--orange);
+  color: var(--cream);
+}
+
+
+/* =========================================================
+   SITE
+========================================================= */
+
+.site-shell {
+  min-height: 100vh;
+
+  background: var(--cream);
+}
+
+.site-main {
+  width: 100%;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.site-header {
+  position: relative;
+  z-index: 100;
+
+  width: 100%;
+
+  background: var(--cream);
+}
+
+.site-header-inner {
+  width: min(1500px, calc(100% - 64px));
+
+  min-height: 88px;
+
+  margin-inline: auto;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.brand {
+  display: inline-flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  text-decoration: none;
+}
+
+.brand-logo-mark {
+  display: flex;
+
+  align-items: center;
+
+  width: 72px;
+  height: 50px;
+}
+
+.brand-logo-image {
+  display: block;
+
+  width: 67px;
+  height: auto;
+
+  object-fit: contain;
+}
+
+.brand-spiral,
+.brand-text {
+  display: none;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.main-nav {
+  display: flex;
+
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: clamp(20px, 2vw, 36px);
+}
+
+.main-nav a {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: var(--black);
+
+  font-family:
+    "Knockout Sumo",
+    Arial,
+    sans-serif;
+
+  font-size: clamp(1.05rem, 1.35vw, 1.32rem);
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  text-decoration: none;
+
+  white-space: nowrap;
+}
+
+.main-nav .nav-link {
+  min-height: 44px;
+}
+
+.main-nav .nav-link:hover {
+  color: var(--orange);
+}
+
+.main-nav .nav-link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 3px;
+
+  height: 2px;
+
+  background: var(--orange);
+
+  transform: scaleX(0);
+  transform-origin: right;
+
+  transition: transform 180ms ease;
+}
+
+.main-nav .nav-link:hover::after,
+.main-nav .nav-link.active::after {
+  transform: scaleX(1);
+
+  transform-origin: left;
+}
+
+.main-nav .nav-contact {
+  min-height: 52px;
+
+  padding: 0 30px;
+
+  border-radius: 999px;
+
+  background: var(--orange);
+  color: var(--cream);
+
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.main-nav .nav-contact::after {
+  display: none;
+}
+
+.main-nav .nav-contact:hover {
+  background: #dd452b;
+  color: var(--cream);
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero.hero-new {
+  position: relative;
+
+  width: 100%;
+
+  padding-bottom: 60px;
+
+  background: var(--cream);
+
+  overflow: visible;
+}
+
+
+/* =========================================================
+   HERO IMAGE
+========================================================= */
+
+.hero-new-stage {
+  position: relative;
+
+  isolation: isolate;
+
+  width: min(1500px, calc(100% - 20px));
+
+  /*
+    Shorter than the previous version.
+  */
+  height: clamp(430px, 48vh, 485px);
+
+  min-height: 430px;
+
+  margin-inline: auto;
+
+  overflow: hidden;
+
+  background: #131611;
+}
+
+.hero-photo.hero-new-photo {
+  position: absolute;
+  z-index: 1;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: none;
+
+  object-fit: cover;
+  object-position: center 49%;
+
+  opacity: 0.9;
+
+  filter: none;
+
+  transform: none;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   LEFT-SIDE DARKNESS
+========================================================= */
+
+.hero-new-shade {
+  position: absolute;
+  z-index: 2;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 7, 5, 0.60) 0%,
+      rgba(4, 7, 5, 0.47) 15%,
+      rgba(4, 7, 5, 0.23) 30%,
+      rgba(4, 7, 5, 0.07) 44%,
+      rgba(4, 7, 5, 0) 63%
+    );
+}
+
+
+/* =========================================================
+   DOT FIELD
+========================================================= */
+
+.hero-dots.hero-new-dots {
+  position: absolute;
+  z-index: 3;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+.hero-new-dots .dot-field-container {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+}
+
+.hero-new-dots canvas {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  opacity: 0.72;
+}
+
+.hero-new-dots svg {
+  display: none;
+}
+
+
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
+.hero-new-content {
+  position: absolute;
+  z-index: 5;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   NAME GROUP
+========================================================= */
+
+.hero-title-group {
+  position: absolute;
+  z-index: 15;
+
+  top: 12%;
+
+  left: clamp(50px, 4vw, 76px);
+
+  width: min(790px, 61vw);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HELLO I'M
+========================================================= */
+
+.hero-intro.hero-new-intro {
+  margin: 0 0 10px;
+
+  color: var(--orange);
+
+  font-family:
+    "Moco",
+    Arial,
+    sans-serif;
+
+  font-size: clamp(2.6rem, 3.25vw, 3.8rem);
+
+  font-weight: 400;
+
+  line-height: 0.82;
+
+  letter-spacing: -0.02em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   LILLY MAJORS — FAT CHUBBY
+========================================================= */
+
+.hero-name.hero-new-name {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  width: auto;
+
+  margin: 0;
+
+  padding: 0;
+
+  color: var(--cream);
+
+  /*
+    EXACT CUSTOM FONT.
+  */
+  font-family: "Fat Chubby" !important;
+
+  font-size: clamp(7.25rem, 9.7vw, 10.25rem);
+
+  font-weight: 400 !important;
+
+  font-style: normal !important;
+
+  font-synthesis: none !important;
+
+  /*
+    Similar proportions to your reference.
+  */
+  line-height: 0.70;
+
+  letter-spacing: 0.012em;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+}
+
+.hero-name-line {
+  display: block;
+
+  margin: 0;
+
+  padding: 0;
+
+  font-family: "Fat Chubby" !important;
+
+  font-size: inherit !important;
+
+  font-weight: 400 !important;
+
+  font-style: normal !important;
+
+  font-synthesis: none !important;
+
+  line-height: inherit;
+
+  letter-spacing: inherit;
+}
+
+
+/*
+  Stagger MAJORS like your mockup.
+*/
+
+.hero-name-majors {
+  margin-left: clamp(68px, 6vw, 105px);
+}
+
+
+/* =========================================================
+   I CREATE
+========================================================= */
+
+.hero-create.hero-new-create {
+  position: absolute;
+  z-index: 15;
+
+  left: clamp(50px, 4vw, 76px);
+
+  bottom: 8%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 5px;
+
+  pointer-events: none;
+}
+
+.hero-create-label.hero-new-create-label {
+  color: var(--cream);
+
+  font-family:
+    "Knockout Sumo",
+    Arial,
+    sans-serif;
+
+  font-size: clamp(1.75rem, 2.05vw, 2.25rem);
+
+  font-weight: 400;
+
+  line-height: 1;
+}
+
+.hero-create-word.hero-new-create-word {
+  display: block;
+
+  color: var(--orange);
+
+  font-family:
+    "Moco",
+    Arial,
+    sans-serif;
+
+  font-size: clamp(2.9rem, 3.6vw, 4rem);
+
+  font-weight: 400;
+
+  line-height: 0.86;
+
+  letter-spacing: -0.015em;
+
+  animation:
+    hero-word-in
+    440ms
+    cubic-bezier(0.16, 1, 0.3, 1)
+    both;
+}
+
+@keyframes hero-word-in {
+  from {
+    opacity: 0;
+
+    transform: translateY(8px);
+
+    filter: blur(2px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+
+    filter: none;
+  }
+}
+
+
+/* =========================================================
+   OLD HERO SYSTEM OFF
+========================================================= */
+
+.fold-text,
+.hero-fold-name,
+.hero-face,
+.hero-name-under,
+.hero-name-main,
+.hero-slot-name,
+.hero-slot-accessible,
+.hero-slot-character {
+  display: none !important;
+}
+
+
+/* =========================================================
+   ARROW
+========================================================= */
+
+.hero-scroll-circle.hero-new-scroll {
+  position: absolute;
+  z-index: 30;
+
+  left: 50%;
+
+  bottom: 36px;
+
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 0;
+
+  border-radius: 50%;
+
+  background: transparent;
+
+  transform: translateX(-50%);
+
+  transition: transform 180ms ease;
+}
+
+.hero-scroll-circle.hero-new-scroll:hover {
+  transform:
+    translateX(-50%)
+    translateY(3px)
+    rotate(-2deg);
+}
+
+.hero-new-scroll .hero-scroll-svg {
+  display: block;
+
+  width: 46px;
+  height: 46px;
+
+  overflow: visible;
+}
+
+
+/* =========================================================
+   BOTTOM DOT BAND
+========================================================= */
+
+.hero.hero-new::after {
+  content: "";
+
+  position: absolute;
+  z-index: 0;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 60px;
+
+  background-color: var(--cream);
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(24, 61, 43, 0.24) 1.5px,
+      transparent 1.7px
+    );
+
+  background-size: 48px 48px;
+
+  background-position: 10px 10px;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   CREAM DOTS
+========================================================= */
+
+.cream-dots {
+  position: relative;
+
+  background-color: var(--cream);
+
+  background-image:
+    radial-gradient(
+      circle,
+      var(--dot) 1.4px,
+      transparent 1.5px
+    );
+
+  background-size: 34px 34px;
+}
+
+
+/* =========================================================
+   HOME SECTION WIDTHS
+========================================================= */
+
+.intro-section,
+.work-section,
+.qualification-section,
+.writing-preview {
+  width: min(var(--page-width), calc(100% - 48px));
+
+  margin-inline: auto;
+
+  padding:
+    clamp(70px, 7vw, 100px)
+    0;
+}
+
+
+/* =========================================================
+   EYEBROWS
+========================================================= */
+
+.eyebrow {
+  display: inline-block;
+
+  margin-bottom: 13px;
+
+  color: var(--orange);
+
+  font-family:
+    "Moco",
+    Arial,
+    sans-serif;
+
+  font-size: clamp(1rem, 1.3vw, 1.3rem);
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  text-transform: uppercase;
+}
+
+.eyebrow.cream {
+  color: var(--cream);
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.intro-section {
+  display: grid;
+
+  grid-template-columns:
+    0.9fr
+    1.1fr;
+
+  gap: clamp(40px, 7vw, 100px);
+}
+
+.section-header-block h2,
+.section-header-row h2 {
+  margin: 0;
+
+  color: var(--green);
+
+  font-family:
+    "Moco",
+    Arial,
+    sans-serif;
+
+  font-weight: 400;
+
+  line-height: 0.91;
+
+  letter-spacing: -0.025em;
+}
+
+.section-header-block h2 {
+  font-size: clamp(3rem, 5vw, 5rem);
+}
+
+.intro-copy-block {
+  padding-top: 24px;
+}
+
+.intro-copy-block p {
+  max-width: 650px;
+
+  margin: 0 0 20px;
+
+  font-size: clamp(1.3rem, 1.7vw, 1.65rem);
+
+  line-height: 1.4;
+}
+
+.inline-links {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 24px;
+
+  margin-top: 30px;
+}
+
+.inline-links a,
+.section-link {
+  color: var(--green);
+
+  font-size: 1.2rem;
+
+  text-decoration: none;
+
+  border-bottom:
+    1px solid currentColor;
+
+  padding-bottom: 3px;
+}
+
+.inline-links a:hover,
+.section-link:hover {
+  color: var(--orange);
+}
+
+
+/* =========================================================
+   SECTION HEADER
+========================================================= */
+
+.section-header-row {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: 28px;
+
+  margin-bottom: 34px;
+}
+
+.section-header-row h2 {
+  font-size: clamp(3rem, 5vw, 5.2rem);
+}
+
+
+/* =========================================================
+   WORK
+========================================================= */
+
+.work-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 22px;
+}
+
+.work-card {
+  overflow: hidden;
+
+  color: var(--green);
+
+  text-decoration: none;
+
+  background:
+    rgba(255, 255, 255, 0.45);
+
+  border:
+    1px solid var(--line);
+
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease;
+}
+
+.work-card:hover {
+  transform: translateY(-6px);
+
+  border-color: var(--orange);
+}
+
+.work-card-image {
+  aspect-ratio: 16 / 10;
+
+  padding: 20px;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  background: var(--green);
+}
+
+.work-card:nth-child(2) .work-card-image {
+  background: var(--orange);
+}
+
+.work-card:nth-child(3) .work-card-image {
+  background: var(--cream-dark);
+}
+
+.work-card-image span {
+  color: var(--cream);
+
+  font-family:
+    "Moco",
+    sans-serif;
+
+  font-size: 2rem;
+}
+
+.work-card:nth-child(3) .work-card-image span {
+  color: var(--green);
+}
+
+.work-card-content {
+  padding: 22px;
+}
+
+.work-card-content small,
+.qualification-card small,
+.writing-card small {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: var(--orange);
+
+  font-size: 1rem;
+
+  text-transform: uppercase;
+}
+
+.work-card-content h3,
+.qualification-card h3,
+.process-card h3,
+.writing-card h3 {
+  font-family:
+    "Moco",
+    Arial,
+    sans-serif;
+
+  font-weight: 400;
+}
+
+.work-card-content h3 {
+  margin: 0 0 9px;
+
+  font-size: clamp(1.8rem, 2.3vw, 2.4rem);
+
+  line-height: 0.95;
+}
+
+.work-card-content p {
+  margin: 0;
+
+  font-size: 1.18rem;
+
+  line-height: 1.35;
+}
+
+
+/* =========================================================
+   PROCESS
+========================================================= */
+
+.process-section {
+  width: 100%;
+
+  padding:
+    clamp(70px, 7vw, 105px)
+    max(
+      24px,
+      calc((100% - var(--page-width)) / 2)
+    );
+
+  background: var(--green);
+
+  color: var(--cream);
+}
+
+.process-intro {
+  display: grid;
+
+  grid-template-columns:
+    1fr
+    1fr;
+
+  gap: 50px;
+
+  align-items: end;
+
+  margin-bottom: 46px;
+}
+
+.process-intro h2 {
+  margin: 0;
+
+  font-family:
+    "Moco",
+    sans-serif;
+
+  font-size: clamp(3rem, 5vw, 5rem);
+
+  font-weight: 400;
+
+  line-height: 0.9;
+}
+
+.process-intro p {
+  max-width: 560px;
+
+  margin: 0;
+
+  color:
+    rgba(245, 240, 231, 0.8);
+
+  font-size: 1.35rem;
+
+  line-height: 1.4;
+}
+
+.process-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  border-top:
+    1px solid rgba(245, 240, 231, 0.22);
+
+  border-bottom:
+    1px solid rgba(245, 240, 231, 0.22);
+}
+
+.process-card {
+  padding: 28px 24px;
+
+  border-right:
+    1px solid rgba(245, 240, 231, 0.2);
+}
+
+.process-card:last-child {
+  border-right: 0;
+}
+
+.process-number {
+  display: block;
+
+  margin-bottom: 34px;
+
+  color: var(--orange);
+
+  font-family:
+    "Moco",
+    sans-serif;
+
+  font-size: 1.4rem;
+}
+
+.process-card h3 {
+  margin: 0 0 10px;
+
+  font-size: 2rem;
+}
+
+.process-card p {
+  margin: 0;
+
+  color:
+    rgba(245, 240, 231, 0.74);
+
+  font-size: 1.2rem;
+
+  line-height: 1.35;
+}
+
+
+/* =========================================================
+   QUALIFICATIONS
+========================================================= */
+
+.qualification-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.qualification-card {
+  min-height: 220px;
+
+  padding: 26px;
+
+  background:
+    rgba(255, 255, 255, 0.44);
+
+  border:
+    1px solid var(--line);
+}
+
+.qualification-card h3 {
+  margin: 0 0 14px;
+
+  font-size: clamp(2rem, 2.6vw, 2.7rem);
+
+  line-height: 0.94;
+}
+
+.qualification-card p {
+  margin: 6px 0;
+
+  font-size: 1.2rem;
+
+  line-height: 1.35;
+}
+
+.tool-list {
+  line-height: 1.55 !important;
+}
+
+
+/* =========================================================
+   WRITING
+========================================================= */
+
+.writing-cards {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 22px;
+}
+
+.writing-card {
+  min-height: 260px;
+
+  padding: 28px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  color: var(--green);
+
+  text-decoration: none;
+
+  background:
+    rgba(255, 255, 255, 0.46);
+
+  border:
+    1px solid var(--line);
+}
+
+.writing-card:hover {
+  border-color: var(--orange);
+}
+
+.writing-card.dark {
+  color: var(--cream);
+
+  background: var(--green);
+
+  border-color: var(--green);
+}
+
+.writing-card h3 {
+  margin: 0 0 28px;
+
+  font-size: clamp(2rem, 3vw, 3.2rem);
+
+  line-height: 0.94;
+}
+
+.writing-card span {
+  font-size: 1.15rem;
+}
+
+
+/* =========================================================
+   CONTACT STRIP
+========================================================= */
+
+.contact-strip {
+  width:
+    min(
+      var(--page-width),
+      calc(100% - 48px)
+    );
+
+  margin:
+    20px
+    auto
+    60px;
+
+  padding:
+    clamp(32px, 4.5vw, 54px);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 30px;
+
+  background: var(--green);
+
+  color: var(--cream);
+}
+
+.contact-strip h2 {
+  margin: 0;
+
+  font-family:
+    "Moco",
+    sans-serif;
+
+  font-size:
+    clamp(3rem, 5vw, 4.8rem);
+
+  font-weight: 400;
+
+  line-height: 0.9;
+}
+
+.contact-link {
+  display: inline-flex;
+
+  min-height: 52px;
+
+  padding: 0 26px;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 999px;
+
+  background: var(--orange);
+
+  color: var(--cream);
+
+  font-size: 1.2rem;
+
+  text-decoration: none;
+}
+
+
+/* =========================================================
+   PAGE HERO
+========================================================= */
+
+.page-hero {
+  width:
+    min(
+      var(--page-width),
+      calc(100% - 48px)
+    );
+
+  min-height: 54vh;
+
+  margin-inline: auto;
+
+  padding: 80px 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: flex-end;
+}
+
+.page-hero h1 {
+  margin: 14px 0;
+
+  font-family:
+    "Moco",
+    sans-serif;
+
+  font-size:
+    clamp(4rem, 8vw, 8rem);
+
+  font-weight: 400;
+
+  line-height: 0.84;
+}
+
+.page-hero p {
+  max-width: 620px;
+
+  margin: 0;
+
+  font-size: 1.35rem;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   PROJECT LIST
+========================================================= */
+
+.project-list {
+  width:
+    min(
+      var(--page-width),
+      calc(100% - 48px)
+    );
+
+  margin-inline: auto;
+
+  padding:
+    45px
+    0
+    100px;
+}
+
+.project-list-item {
+  display: grid;
+
+  grid-template-columns:
+    60px
+    1fr
+    auto;
+
+  gap: 32px;
+
+  align-items: center;
+
+  padding: 38px 0;
+
+  text-decoration: none;
+
+  border-top:
+    1px solid var(--line);
+}
+
+.project-list-item h2 {
+  margin: 7px 0;
+
+  font-family:
+    "Moco",
+    sans-serif;
+
+  font-size:
+    clamp(2.6rem, 5vw, 5rem);
+
+  font-weight: 400;
+
+  line-height: 0.9;
+}
+
+.project-list-item p {
+  max-width: 620px;
+
+  margin: 0;
+
+  font-size: 1.2rem;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   PROJECT DETAIL
+========================================================= */
+
+.project-detail-hero,
+.case-study {
+  width:
+    min(
+      var(--page-width),
+      calc(100% - 48px)
+    );
+
+  margin-inline: auto;
+}
+
+.project-detail-hero {
+  padding:
+    85px
+    0
+    70px;
+}
+
+.project-detail-hero h1 {
+  margin: 16px 0;
+
+  font-family:
+    "Moco",
+    sans-serif;
+
+  font-size:
+    clamp(4rem, 8vw, 8rem);
+
+  font-weight: 400;
+
+  line-height: 0.84;
+}
+
+.project-detail-hero p {
+  max-width: 650px;
+
+  font-size: 1.3rem;
+
+  line-height: 1.4;
+}
+
+.case-study {
+  padding-bottom: 100px;
+}
+
+.case-study article {
+  display: grid;
+
+  grid-template-columns:
+    220px
+    1fr;
+
+  gap: 45px;
+
+  padding: 44px 0;
+
+  border-top:
+    1px solid var(--line);
+}
+
+.case-study h2 {
+  margin: 0;
+
+  font-family:
+    "Moco",
+    sans-serif;
+
+  font-size: 2.4rem;
+
+  font-weight: 400;
+}
+
+.case-study p {
+  margin-top: 0;
+
+  font-size: 1.2rem;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.about-content-section {
+  width: 100%;
+
+  padding:
+    80px
+    max(
+      24px,
+      calc((100% - var(--page-width)) / 2)
+    );
+
+  display: grid;
+
+  grid-template-columns:
+    1fr
+    1fr;
+
+  gap: 80px;
+
+  background: var(--green);
+
+  color: var(--cream);
+}
+
+.about-content-section h2 {
+  margin: 0 0 18px;
+
+  font-family:
+    "Moco",
+    sans-serif;
+
+  font-size:
+    clamp(2.8rem, 4vw, 4.3rem);
+
+  font-weight: 400;
+
+  line-height: 0.94;
+}
+
+.about-content-section p {
+  font-size: 1.3rem;
+
+  line-height: 1.45;
+}
+
+
+/* =========================================================
+   CONTACT PAGE
+========================================================= */
+
+.contact-page {
+  min-height:
+    calc(100vh - 88px);
+
+  display: grid;
+
+  grid-template-columns:
+    0.85fr
+    1.15fr;
+
+  gap: 70px;
+
+  align-items: center;
+
+  padding:
+    70px
+    max(
+      24px,
+      calc((100% - var(--page-width)) / 2)
+    );
+
+  background: var(--orange);
+
+  color: var(--cream);
+}
+
+.contact-page h1 {
+  margin: 10px 0;
+
+  font-family:
+    "Moco",
+    sans-serif;
+
+  font-size:
+    clamp(4rem, 8vw, 8rem);
+
+  font-weight: 400;
+
+  line-height: 0.82;
+}
+
+.contact-page p {
+  font-size: 1.25rem;
+
+  line-height: 1.45;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.site-footer {
+  width: 100%;
+
+  background: var(--green);
+
+  color: var(--cream);
+}
+
+.site-footer-inner {
+  width:
+    min(
+      var(--page-width),
+      calc(100% - 48px)
+    );
+
+  margin-inline: auto;
+
+  padding:
+    54px
+    0
+    44px;
+
+  display: grid;
+
+  grid-template-columns:
+    1.2fr
+    0.8fr
+    auto;
+
+  gap:
+    clamp(38px, 6vw, 90px);
+}
+
+.footer-brand a {
+  color: var(--cream);
+
+  font-family:
+    "Moco",
+    sans-serif;
+
+  font-size: 1.8rem;
+
+  text-decoration: none;
+}
+
+.footer-brand p {
+  max-width: 390px;
+
+  margin: 14px 0 0;
+
+  color:
+    rgba(245, 240, 231, 0.68);
+
+  font-size: 1.15rem;
+
+  line-height: 1.4;
+}
+
+.footer-nav,
+.footer-social {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 9px;
+}
+
+.footer-nav a,
+.footer-social a {
+  color: var(--cream);
+
+  font-size: 1.15rem;
+
+  text-decoration: none;
+}
+
+.footer-nav a:hover,
+.footer-social a:hover {
+  color: var(--orange);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+  .site-header-inner {
+    width:
+      calc(100% - 32px);
+
+    min-height: 76px;
+  }
+
+  .brand-logo-image {
+    width: 55px;
+  }
+
+  .main-nav {
+    gap:
+      clamp(11px, 1.7vw, 20px);
+  }
+
+  .main-nav a {
+    font-size:
+      clamp(0.9rem, 1.6vw, 1.05rem);
+  }
+
+  .main-nav .nav-contact {
+    min-height: 44px;
+
+    padding-inline: 20px;
+  }
+
+  .hero-new-stage {
+    height:
+      clamp(400px, 45vh, 445px);
+
+    min-height: 400px;
+  }
+
+  .hero-title-group {
+    top: 11%;
+
+    left: 30px;
+
+    width: 72vw;
+  }
+
+  .hero-intro.hero-new-intro {
+    margin-bottom: 9px;
+
+    font-size:
+      clamp(2rem, 4vw, 2.8rem);
+  }
+
+  .hero-name.hero-new-name {
+    font-size:
+      clamp(5.4rem, 10vw, 7.5rem);
+  }
+
+  .hero-name-majors {
+    margin-left:
+      clamp(48px, 6vw, 76px);
+  }
+
+  .hero-create.hero-new-create {
+    left: 30px;
+
+    bottom: 8%;
+  }
+
+  .hero-create-word.hero-new-create-word {
+    font-size:
+      clamp(2.2rem, 4.5vw, 3rem);
+  }
+
+  .intro-section {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+  }
+
+  .work-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .process-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .process-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .qualification-grid {
+    grid-template-columns:
+      1fr
+      1fr;
+  }
+
+  .qualification-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer-inner {
+    grid-template-columns:
+      1fr
+      1fr;
+  }
+
+  .footer-social {
+    grid-column: 1 / -1;
+
+    flex-direction: row;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .site-header-inner {
+    width:
+      calc(100% - 24px);
+
+    min-height: 70px;
+
+    padding: 8px 0;
+
+    flex-wrap: wrap;
+
+    gap:
+      9px
+      14px;
+  }
+
+  .brand-logo-image {
+    width: 49px;
+  }
+
+  .main-nav {
+    order: 2;
+
+    width: 100%;
+
+    justify-content: space-between;
+
+    gap: 5px;
+  }
+
+  .main-nav a {
+    font-size:
+      clamp(0.72rem, 3.4vw, 0.9rem);
+  }
+
+  .main-nav .nav-contact {
+    min-height: 34px;
+
+    padding-inline: 11px;
+  }
+
+  .hero.hero-new {
+    padding-bottom: 54px;
+  }
+
+  .hero-new-stage {
+    width:
+      calc(100% - 8px);
+
+    height: 390px;
+
+    min-height: 390px;
+  }
+
+  .hero-photo.hero-new-photo {
+    object-position:
+      62%
+      center;
+  }
+
+  .hero-title-group {
+    top: 8%;
+
+    left: 18px;
+
+    width:
+      calc(100% - 36px);
+  }
+
+  .hero-intro.hero-new-intro {
+    margin-bottom: 7px;
+
+    font-size:
+      clamp(1.6rem, 7vw, 2.1rem);
+  }
+
+  .hero-name.hero-new-name {
+    font-size:
+      clamp(4.1rem, 17vw, 5.7rem);
+
+    line-height: 0.72;
+  }
+
+  .hero-name-majors {
+    margin-left:
+      clamp(30px, 9vw, 52px);
+  }
+
+  .hero-create.hero-new-create {
+    left: 18px;
+
+    bottom: 6%;
+  }
+
+  .hero-create-label.hero-new-create-label {
+    font-size:
+      clamp(1.2rem, 5vw, 1.5rem);
+  }
+
+  .hero-create-word.hero-new-create-word {
+    font-size:
+      clamp(2rem, 8vw, 2.7rem);
+  }
+
+  .hero.hero-new::after {
+    height: 54px;
+
+    background-size:
+      34px
+      34px;
+  }
+
+  .hero-scroll-circle.hero-new-scroll {
+    width: 38px;
+    height: 38px;
+
+    bottom: 27px;
+  }
+
+  .hero-new-scroll .hero-scroll-svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .intro-section,
+  .work-section,
+  .qualification-section,
+  .writing-preview,
+  .page-hero,
+  .project-list,
+  .project-detail-hero,
+  .case-study,
+  .contact-strip {
+    width:
+      calc(100% - 28px);
+  }
+
+  .intro-section,
+  .work-section,
+  .qualification-section,
+  .writing-preview {
+    padding: 60px 0;
+  }
+
+  .section-header-row {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 16px;
+  }
+
+  .work-grid,
+  .writing-cards,
+  .qualification-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-section {
+    padding:
+      65px
+      18px;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-card {
+    border-right: 0;
+
+    border-bottom:
+      1px solid rgba(245, 240, 231, 0.2);
+  }
+
+  .about-content-section,
+  .contact-page {
+    grid-template-columns: 1fr;
+
+    padding:
+      65px
+      18px;
+  }
+
+  .case-study article {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+  .site-footer-inner {
+    width:
+      calc(100% - 28px);
+
+    grid-template-columns: 1fr;
+  }
+
+  .footer-social {
+    grid-column: auto;
+  }
+}
+
+
+/* =========================================================
+   SMALL PHONE
+========================================================= */
+
+@media (max-width: 410px) {
+  .hero-new-stage {
+    height: 380px;
+
+    min-height: 380px;
+  }
+
+  .hero-title-group {
+    top: 8%;
+  }
+
+  .hero-intro.hero-new-intro {
+    font-size: 1.45rem;
+  }
+
+  .hero-name.hero-new-name {
+    font-size:
+      clamp(3.7rem, 16.5vw, 4.75rem);
+  }
+
+  .hero-create-word.hero-new-create-word {
+    font-size: 1.85rem;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-create-word.hero-new-create-word {
+    animation: none !important;
+
+    opacity: 1 !important;
+
+    transform: none !important;
+
+    filter: none !important;
+  }
+}
+
+
+/* =========================================================
+   HERO TITLE GROUP
+========================================================= */
+
+.hero-title-group {
+  position: absolute;
+  z-index: 15;
+
+  top: 12%;
+
+  left: clamp(50px, 4vw, 76px);
+
+  width: min(790px, 61vw);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HELLO I'M
+========================================================= */
+
+.hero-intro.hero-new-intro {
+  margin: 0 0 16px;
+
+  color: var(--orange);
+
+  font-family:
+    "Moco",
+    Arial,
+    sans-serif;
+
+  font-size: clamp(2.6rem, 3.25vw, 3.8rem);
+
+  font-weight: 400;
+
+  line-height: 0.86;
+
+  letter-spacing: -0.02em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   LILLY MAJORS
+========================================================= */
+
+.hero-name.hero-new-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  /* gives LILLY + MAJORS actual breathing room */
+  gap: clamp(16px, 1.4vw, 24px);
+
+  width: auto;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--cream);
+
+  font-family: "Fat Chubby" !important;
+
+  font-size: clamp(7.25rem, 9.7vw, 10.25rem);
+
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+
+  /* spacing inside each individual word */
+  line-height: 0.78;
+
+  letter-spacing: 0.018em;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+}
+
+
+.hero-name-line {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  font-family: "Fat Chubby" !important;
+
+  font-size: inherit !important;
+
+  font-weight: 300 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+
+  line-height: 0.78;
+
+  letter-spacing: inherit;
+}
+
+
+/* staggered second line like your reference */
+
+.hero-name-majors {
+  margin-left: clamp(68px, 6vw, 105px);
+}
+
+
+/* =========================================================
+   HERO TITLE GROUP
+========================================================= */
+
+.hero-title-group {
+  position: absolute;
+  z-index: 15;
+
+  top: 13%;
+
+  left: clamp(50px, 4vw, 76px);
+
+  width: min(760px, 61vw);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HELLO I'M
+   same size as rotating word
+========================================================= */
+
+.hero-intro.hero-new-intro {
+  margin: 0 0 14px;
+
+  color: var(--orange);
+
+  font-family:
+    "Moco",
+    Arial,
+    sans-serif;
+
+  font-size: clamp(2.25rem, 2.8vw, 3.15rem);
+
+  font-weight: 400;
+
+  line-height: 0.86;
+
+  letter-spacing: -0.02em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   LILLY MAJORS
+   biggest text
+========================================================= */
+
+.hero-name.hero-new-name {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: clamp(16px, 1.3vw, 22px);
+
+  width: auto;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--cream);
+
+  font-family: "Fat Chubby" !important;
+
+  font-size: clamp(6.6rem, 8.8vw, 9.4rem);
+
+  font-weight: 400 !important;
+
+  font-style: normal !important;
+
+  font-synthesis: none !important;
+
+  line-height: 0.78;
+
+  letter-spacing: 0.012em;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+}
+
+
+.hero-name-line {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  font-family: "Fat Chubby" !important;
+
+  font-size: inherit !important;
+
+  font-weight: 400 !important;
+
+  font-style: normal !important;
+
+  font-synthesis: none !important;
+
+  line-height: inherit;
+
+  letter-spacing: inherit;
+}
+
+
+/* bring MAJORS farther left */
+
+.hero-name-majors {
+  margin-left: clamp(38px, 3.5vw, 58px);
+}
+
+
+/* =========================================================
+   I CREATE
+   smallest text
+========================================================= */
+
+.hero-create.hero-new-create {
+  position: absolute;
+  z-index: 15;
+
+  left: clamp(50px, 4vw, 76px);
+
+  bottom: 8%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 4px;
+
+  pointer-events: none;
+}
+
+
+.hero-create-label.hero-new-create-label {
+  color: var(--cream);
+
+  font-family:
+    "Knockout Sumo",
+    Arial,
+    sans-serif;
+
+  font-size: clamp(1.35rem, 1.55vw, 1.7rem);
+
+  font-weight: 400;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   ROTATING WORD
+   same size as HELLO I'M
+========================================================= */
+
+.hero-create-word.hero-new-create-word {
+  display: block;
+
+  color: var(--orange);
+
+  font-family:
+    "Moco",
+    Arial,
+    sans-serif;
+
+  font-size: clamp(2.25rem, 2.8vw, 3.15rem);
+
+  font-weight: 400;
+
+  line-height: 0.86;
+
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 1000px) {
+  .hero-name.hero-new-name {
+    font-size: clamp(5.1rem, 9vw, 7rem);
+  }
+
+  .hero-name-majors {
+    margin-left: clamp(30px, 3.5vw, 46px);
+  }
+
+  .hero-intro.hero-new-intro,
+  .hero-create-word.hero-new-create-word {
+    font-size: clamp(1.95rem, 3.5vw, 2.55rem);
+  }
+
+  .hero-create-label.hero-new-create-label {
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+  }
+}
+
+
+@media (max-width: 700px) {
+  .hero-name.hero-new-name {
+    font-size: clamp(3.9rem, 15.5vw, 5.3rem);
+  }
+
+  .hero-name-majors {
+    margin-left: clamp(20px, 6vw, 34px);
+  }
+
+  .hero-intro.hero-new-intro,
+  .hero-create-word.hero-new-create-word {
+    font-size: clamp(1.55rem, 6.5vw, 2rem);
+  }
+
+  .hero-create-label.hero-new-create-label {
+    font-size: clamp(1rem, 4vw, 1.2rem);
+  }
+}
+
+
+/* =========================================================
+   SELECTED WORKS / HALO REEL
+========================================================= */
+
+.selected-projects {
+  position: relative;
+
+  width: min(1500px, calc(100% - 20px));
+
+  min-height: 650px;
+
+  margin-inline: auto;
+
+  display: grid;
+
+  grid-template-columns:
+    49%
+    51%;
+
+  overflow: hidden;
+
+  background-color: var(--cream);
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(24, 61, 43, 0.28) 1.45px,
+      transparent 1.6px
+    );
+
+  background-size:
+    48px
+    48px;
+
+  background-position:
+    12px
+    12px;
+
+  border: 0;
+}
+
+
+/* =========================================================
+   LEFT — REEL
+========================================================= */
+
+.selected-projects-reel {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+
+  min-width: 0;
+
+  min-height: 650px;
+
+  overflow: visible;
+
+  background: transparent;
+}
+
+
+.halo-reel {
+  position: absolute;
+
+  z-index: 2;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+
+  touch-action: pan-y;
+
+  user-select: none;
+
+  outline: none;
+
+  cursor: grab;
+}
+
+
+.halo-reel:active {
+  cursor: grabbing;
+}
+
+
+/* =========================================================
+   REEL CARDS
+========================================================= */
+
+.halo-card {
+  position: absolute;
+
+  overflow: hidden;
+
+  border-radius: 0;
+
+  background: var(--cream);
+
+  border:
+    1px solid
+    rgba(24, 61, 43, 0.12);
+
+  box-shadow:
+    0 10px 28px
+    rgba(17, 17, 17, 0.08);
+
+  will-change: transform;
+
+  transition:
+    box-shadow 220ms ease,
+    filter 220ms ease;
+}
+
+
+.halo-card img {
+  position: absolute;
+
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: none;
+
+  object-fit: cover;
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+
+.halo-card:hover {
+  box-shadow:
+    0 18px 38px
+    rgba(17, 17, 17, 0.14);
+}
+
+
+/* =========================================================
+   DRAG INSTRUCTION
+========================================================= */
+
+.reel-instruction {
+  position: absolute;
+
+  z-index: 40;
+
+  left: 50%;
+
+  bottom: 28px;
+
+  margin: 0;
+
+  transform: translateX(-50%);
+
+  color:
+    rgba(24, 61, 43, 0.7);
+
+  font-family:
+    "Knockout Sumo",
+    Arial,
+    sans-serif;
+
+  font-size:
+    0.95rem;
+
+  font-weight: 400;
+
+  letter-spacing:
+    0.03em;
+
+  text-transform:
+    lowercase;
+
+  white-space:
+    nowrap;
+
+  pointer-events:
+    none;
+}
+
+
+/* =========================================================
+   RIGHT — SELECTED WORKS
+========================================================= */
+
+.selected-projects-copy {
+  position: relative;
+
+  z-index: 8;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-width: 0;
+
+  padding:
+    70px
+    clamp(25px, 3vw, 50px);
+
+  background: transparent;
+
+  color: var(--orange);
+
+  text-align: center;
+}
+
+
+/* remove anything from older version */
+
+.selected-projects-copy .eyebrow,
+.selected-projects-copy > p,
+.selected-project-links,
+.selected-project-arrow,
+.selected-project-number {
+  display: none;
+}
+
+
+/* =========================================================
+   SELECTED / WORKS
+========================================================= */
+
+.selected-projects-copy h2 {
+  width: 100%;
+
+  margin: 0;
+
+  padding: 0;
+
+  color: var(--orange);
+
+  font-family:
+    "Fat Chubby",
+    Arial,
+    sans-serif;
+
+  font-weight: 400;
+
+  font-style: normal;
+
+  font-synthesis: none;
+
+  text-align: center;
+
+  line-height: 0.74;
+
+  letter-spacing: -0.02em;
+}
+
+
+.selected-projects-copy h2 {
+  font-size: 0;
+}
+
+
+.selected-projects-copy h2::before {
+  content: "Selected";
+
+  display: block;
+
+  color: var(--orange);
+
+  font-family:
+    "Fat Chubby",
+    Arial,
+    sans-serif;
+
+  font-size:
+    clamp(
+      5rem,
+      7.2vw,
+      8.4rem
+    );
+
+  font-weight: 400;
+
+  line-height: 0.82;
+
+  letter-spacing: -0.015em;
+
+  text-transform: none;
+}
+
+
+.selected-projects-copy h2::after {
+  content: "WORKS";
+
+  display: block;
+
+  margin-top: -0.015em;
+
+  color: var(--orange);
+
+  font-family:
+    "Fat Chubby",
+    Arial,
+    sans-serif;
+
+  font-size:
+    clamp(
+      7.4rem,
+      10.5vw,
+      12rem
+    );
+
+  font-weight: 400;
+
+  line-height: 0.72;
+
+  letter-spacing: -0.02em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   VIEW ALL
+========================================================= */
+
+.selected-projects-all {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  align-self: center;
+
+  min-width: 155px;
+
+  min-height: 52px;
+
+  margin-top:
+    clamp(
+      32px,
+      4vw,
+      48px
+    );
+
+  padding:
+    0
+    30px;
+
+  border: 0;
+
+  border-radius: 999px;
+
+  background: var(--orange);
+
+  color: var(--cream);
+
+  font-family:
+    "Knockout Sumo",
+    Arial,
+    sans-serif;
+
+  font-size:
+    clamp(
+      1.1rem,
+      1.5vw,
+      1.35rem
+    );
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  text-decoration: none;
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+
+.selected-projects-all:hover {
+  background: #dd452b;
+
+  color: var(--cream);
+
+  transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .selected-projects {
+    width: calc(100% - 16px);
+
+    min-height: 560px;
+
+    grid-template-columns:
+      51%
+      49%;
+  }
+
+
+  .selected-projects-reel {
+    min-height: 560px;
+  }
+
+
+  .selected-projects-copy {
+    padding:
+      55px
+      18px;
+  }
+
+
+  .selected-projects-copy h2::before {
+    font-size:
+      clamp(
+        3.8rem,
+        7.5vw,
+        5.5rem
+      );
+  }
+
+
+  .selected-projects-copy h2::after {
+    font-size:
+      clamp(
+        5.4rem,
+        10.3vw,
+        7.8rem
+      );
+  }
+
+
+  .selected-projects-all {
+    min-width: 135px;
+
+    min-height: 46px;
+
+    margin-top: 30px;
+
+    padding:
+      0
+      24px;
+  }
+
+
+  .reel-instruction {
+    bottom: 20px;
+
+    font-size: 0.85rem;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .selected-projects {
+    width: calc(100% - 8px);
+
+    min-height: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background-size:
+      34px
+      34px;
+  }
+
+
+  .selected-projects-copy {
+    order: 1;
+
+    min-height: 300px;
+
+    padding:
+      55px
+      18px
+      44px;
+  }
+
+
+  .selected-projects-copy h2::before {
+    font-size:
+      clamp(
+        3.7rem,
+        16vw,
+        5.1rem
+      );
+  }
+
+
+  .selected-projects-copy h2::after {
+    font-size:
+      clamp(
+        5rem,
+        21vw,
+        7rem
+      );
+  }
+
+
+  .selected-projects-all {
+    min-height: 44px;
+
+    margin-top: 26px;
+
+    font-size: 1rem;
+  }
+
+
+  .selected-projects-reel {
+    order: 2;
+
+    min-height: 440px;
+  }
+
+
+  .reel-instruction {
+    bottom: 18px;
+
+    font-size: 0.8rem;
+  }
+}
+
+
+/* =========================================================
+   SMALL PHONE
+========================================================= */
+
+@media (max-width: 410px) {
+
+  .selected-projects-copy {
+    min-height: 270px;
+  }
+
+
+  .selected-projects-reel {
+    min-height: 400px;
+  }
+
+
+  .selected-projects-copy h2::before {
+    font-size:
+      clamp(
+        3.2rem,
+        15vw,
+        4.3rem
+      );
+  }
+
+
+  .selected-projects-copy h2::after {
+    font-size:
+      clamp(
+        4.4rem,
+        20vw,
+        5.8rem
+      );
+  }
+}
+/* =========================================================
+   SELECTED WORKS / HALO REEL
+========================================================= */
+
+.selected-projects {
+  position: relative;
+
+  width:
+    min(
+      1500px,
+      calc(
+        100% -
+        20px
+      )
+    );
+
+  min-height:
+    650px;
+
+  margin-inline:
+    auto;
+
+  display:
+    grid;
+
+  grid-template-columns:
+    49%
+    51%;
+
+  overflow:
+    hidden;
+
+  background-color:
+    var(--cream);
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(
+        24,
+        61,
+        43,
+        0.28
+      )
+      1.45px,
+      transparent
+      1.6px
+    );
+
+  background-size:
+    48px
+    48px;
+
+  background-position:
+    12px
+    12px;
+
+  border:
+    0;
+}
+
+
+/* =========================================================
+   REEL AREA
+========================================================= */
+
+.selected-projects-reel {
+  position:
+    relative;
+
+  z-index:
+    2;
+
+  width:
+    100%;
+
+  min-width:
+    0;
+
+  min-height:
+    650px;
+
+  overflow:
+    visible;
+
+  background:
+    transparent;
+}
+
+
+/* =========================================================
+   DRAG INSTRUCTION
+========================================================= */
+
+.reel-instruction {
+  position:
+    absolute;
+
+  z-index:
+    50;
+
+  left:
+    60%;
+
+  bottom:
+    24px;
+
+  margin:
+    0;
+
+  transform:
+    translateX(-50%);
+
+  color:
+    rgba(
+      24,
+      61,
+      43,
+      0.62
+    );
+
+  font-family:
+    "Knockout Sumo",
+    Arial,
+    sans-serif;
+
+  font-size:
+    0.92rem;
+
+  font-weight:
+    400;
+
+  line-height:
+    1;
+
+  letter-spacing:
+    0.035em;
+
+  white-space:
+    nowrap;
+
+  pointer-events:
+    none;
+}
+
+
+/* =========================================================
+   RIGHT SIDE
+========================================================= */
+
+.selected-projects-copy {
+  position:
+    relative;
+
+  z-index:
+    8;
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  min-width:
+    0;
+
+  padding:
+    70px
+    clamp(
+      25px,
+      3vw,
+      50px
+    );
+
+  background:
+    transparent;
+
+  color:
+    var(--orange);
+
+  text-align:
+    center;
+}
+
+
+/* =========================================================
+   SELECTED WORKS TITLE
+========================================================= */
+
+.selected-projects-copy h2 {
+  width:
+    100%;
+
+  margin:
+    0;
+
+  padding:
+    0;
+
+  color:
+    transparent;
+
+  font-size:
+    0;
+
+  line-height:
+    1;
+
+  text-align:
+    center;
+}
+
+
+.selected-projects-copy h2::before {
+  content:
+    "Selected";
+
+  display:
+    block;
+
+  margin:
+    0;
+
+  color:
+    var(--orange);
+
+  font-family:
+    "Fat Chubby",
+    Arial,
+    sans-serif;
+
+  font-size:
+    clamp(
+      5rem,
+      7.2vw,
+      8.4rem
+    );
+
+  font-weight:
+    400;
+
+  font-style:
+    normal;
+
+  font-synthesis:
+    none;
+
+  line-height:
+    0.82;
+
+  letter-spacing:
+    -0.015em;
+
+  text-transform:
+    none;
+}
+
+
+.selected-projects-copy h2::after {
+  content:
+    "WORKS";
+
+  display:
+    block;
+
+  margin:
+    -0.015em
+    0
+    0;
+
+  color:
+    var(--orange);
+
+  font-family:
+    "Fat Chubby",
+    Arial,
+    sans-serif;
+
+  font-size:
+    clamp(
+      7.4rem,
+      10.5vw,
+      12rem
+    );
+
+  font-weight:
+    400;
+
+  font-style:
+    normal;
+
+  font-synthesis:
+    none;
+
+  line-height:
+    0.72;
+
+  letter-spacing:
+    -0.02em;
+
+  text-transform:
+    uppercase;
+}
+
+
+/* =========================================================
+   VIEW ALL
+========================================================= */
+
+.selected-projects-all {
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  align-self:
+    center;
+
+  min-width:
+    155px;
+
+  min-height:
+    52px;
+
+  margin-top:
+    clamp(
+      32px,
+      4vw,
+      48px
+    );
+
+  padding:
+    0
+    30px;
+
+  border:
+    0;
+
+  border-radius:
+    999px;
+
+  background:
+    var(--orange);
+
+  color:
+    var(--cream);
+
+  font-family:
+    "Knockout Sumo",
+    Arial,
+    sans-serif;
+
+  font-size:
+    clamp(
+      1.1rem,
+      1.5vw,
+      1.35rem
+    );
+
+  font-weight:
+    400;
+
+  line-height:
+    1;
+
+  text-decoration:
+    none;
+
+  transition:
+    transform
+      180ms ease,
+    background
+      180ms ease;
+}
+
+
+.selected-projects-all:hover {
+  background:
+    #dd452b;
+
+  color:
+    var(--cream);
+
+  transform:
+    translateY(
+      -3px
+    );
+}
+
+
+/* =========================================================
+   LARGE SCREEN
+========================================================= */
+
+@media (min-width: 1300px) {
+
+  .selected-projects {
+    min-height:
+      680px;
+  }
+
+
+  .selected-projects-reel {
+    min-height:
+      680px;
+  }
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .selected-projects {
+    width:
+      calc(
+        100% -
+        16px
+      );
+
+    min-height:
+      560px;
+
+    grid-template-columns:
+      51%
+      49%;
+  }
+
+
+  .selected-projects-reel {
+    min-height:
+      560px;
+  }
+
+
+  .selected-projects-copy {
+    padding:
+      55px
+      18px;
+  }
+
+
+  .selected-projects-copy
+  h2::before {
+    font-size:
+      clamp(
+        3.8rem,
+        7.5vw,
+        5.5rem
+      );
+  }
+
+
+  .selected-projects-copy
+  h2::after {
+    font-size:
+      clamp(
+        5.4rem,
+        10.3vw,
+        7.8rem
+      );
+  }
+
+
+  .selected-projects-all {
+    min-width:
+      135px;
+
+    min-height:
+      46px;
+
+    margin-top:
+      30px;
+
+    padding:
+      0
+      24px;
+  }
+
+
+  .reel-instruction {
+    bottom:
+      18px;
+
+    font-size:
+      0.84rem;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .selected-projects {
+    width:
+      calc(
+        100% -
+        8px
+      );
+
+    min-height:
+      auto;
+
+    display:
+      flex;
+
+    flex-direction:
+      column;
+
+    background-size:
+      34px
+      34px;
+  }
+
+
+  .selected-projects-copy {
+    order:
+      1;
+
+    min-height:
+      300px;
+
+    padding:
+      55px
+      18px
+      44px;
+  }
+
+
+  .selected-projects-copy
+  h2::before {
+    font-size:
+      clamp(
+        3.7rem,
+        16vw,
+        5.1rem
+      );
+  }
+
+
+  .selected-projects-copy
+  h2::after {
+    font-size:
+      clamp(
+        5rem,
+        21vw,
+        7rem
+      );
+  }
+
+
+  .selected-projects-all {
+    min-height:
+      44px;
+
+    margin-top:
+      26px;
+
+    font-size:
+      1rem;
+  }
+
+
+  .selected-projects-reel {
+    order:
+      2;
+
+    min-height:
+      440px;
+  }
+
+
+  .reel-instruction {
+    bottom:
+      14px;
+
+    font-size:
+      0.78rem;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL PHONE
+========================================================= */
+
+@media (max-width: 410px) {
+
+  .selected-projects-copy {
+    min-height:
+      270px;
+  }
+
+
+  .selected-projects-reel {
+    min-height:
+      400px;
+  }
+
+
+  .selected-projects-copy
+  h2::before {
+    font-size:
+      clamp(
+        3.2rem,
+        15vw,
+        4.3rem
+      );
+  }
+
+
+  .selected-projects-copy
+  h2::after {
+    font-size:
+      clamp(
+        4.4rem,
+        20vw,
+        5.8rem
+      );
+  }
+
+}
